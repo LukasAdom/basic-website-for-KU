@@ -64,7 +64,7 @@ p{
 
 .container{
     position: absolute;
-    top: 17vh;
+    top: 18vh;
     left: 10vw;
     height: 65vh;
     width: var(--width);
@@ -75,6 +75,8 @@ p{
     z-index: 5;
 
     animation: popup 1s ease-out 1;
+
+    z-index: 10;
 }
 
 .container > * {
@@ -246,9 +248,38 @@ body.active{
         z-index: -1;
 }
 
+.moon{
+        position: fixed;
+        top: 0vh;
+        left: 20vw;
+        filter: blur(1px);
+		background-image: url(./imgs/moon.png);
+		background-size: 980px 980px;
+        background-repeat: no-repeat;
+		height: 100vh;
+		width: 100vw;
+		background-position: 0px 0px;
+
+        z-index: 0;
+}
+
+.str{
+        position: fixed;
+        top: 0vh;
+        left: 0vw;
+		background-image: url(./imgs/star.png);
+		background-size: 600px 600px;
+        background-repeat: repeat;
+		height: 100vh;
+		width: 100vw;
+		background-position: 0px 0px;
+
+        z-index: 0;
+}
+
 @keyframes popup {
-    from{top: 19vh; opacity: 0.6;}
-    to{top: 17vh; opacity: 1;}
+    from{top: 20vh;opacity: 0.6;}
+    to{top: 18vh;opacity: 1;}
 }
 
 @keyframes noisemv {

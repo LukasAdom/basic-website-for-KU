@@ -10,7 +10,6 @@ slider.addEventListener('mousedown', (e) => {
     slider.classList.add('active');
     startX = e.clientX;
     scrollLeft = window.scrollX;
-    console.log(startX);
 });
 
 slider.addEventListener('mouseleave', () => {
