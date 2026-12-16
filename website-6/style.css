@@ -1,0 +1,59 @@
+*{
+    padding: 0;
+    margin: 0;
+
+}
+
+#mainScreen{
+    width: 700px;
+    height: 400px;
+    border: 2px solid black;
+    position: absolute;
+    top: 25vh;
+    left: 30vw;
+    overflow: hidden;
+}
+
+#character{
+    width: 40px;
+    height: 70px;
+    background-color: aqua;
+    position: relative;
+    top: 330px;
+    left: 80px;
+}
+
+.animate{
+    animation: jump 650ms cubic-bezier(0.77,0,0.18,1);;
+}
+
+#block{
+    height: 40px;
+    background-color: red;
+    position: relative;
+    top: 290px;
+}
+
+#block.small{
+    width: 40px;
+    left: 660px;
+    animation: blockMove 1s linear infinite
+}
+
+#block.big{
+    width: 80px;
+    left: 660px;
+    animation: blockMove 1s linear infinite
+}
+
+@keyframes jump{
+    0%{top: 330px;}
+    30%{top: 230px;}
+    30%{top: 230px;}
+    100%{top: 330px;}
+}
+
+@keyframes blockMove{
+    0%{left:750px;}
+    100%{left: -150px;}
+}
