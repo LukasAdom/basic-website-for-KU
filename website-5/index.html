@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frond — Indoor plants</title>
+<link rel="stylesheet" href="bootstrap.min.css">
+<style>
+:root{--pine:#153e2e;--bs-body-color:var(--pine)}
+body{font-family:Arial,sans-serif;background:#fffefa}
+.wrap{width:91%;max-width:1360px;margin:auto}
+button,a{color:inherit;background:none;border:0;text-decoration:none;padding:0}
+button:hover,a:hover{color:#64814e}
+header{height:84px;font-weight:500}
+svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.logo,h1,h2,.offcanvas-title{font-family:Georgia,serif;letter-spacing:-.045em}
+.logo{font-size:38px;font-weight:bold;display:flex;align-items:center;gap:6px}
+.logo svg{width:36px;height:40px;fill:currentColor;stroke:none}
+nav{margin-left:7%;gap:34px}
+.actions{gap:24px}
+#count{background:var(--pine);color:white;display:inline-grid;place-items:center;border-radius:50%;font-size:13px;width:22px;height:22px}
+.hero{background:url(hero.webp) center/cover;border-radius:22px;padding:3.7% 5%;display:flex;flex-direction:column;justify-content:center;align-items:start;min-height:clamp(355px,30vw,454px)}
+h1{font-size:clamp(60px,5.9vw,92px);line-height:.96;margin-bottom:18px}
+.hero p{font-size:clamp(16px,1.3vw,20px);margin-bottom:26px}
+.primary,.chip.active{background:var(--pine);color:white;border-color:var(--pine)}
+.primary{padding:14px 28px;border-radius:50px;font-weight:600;display:inline-block}
+.primary:hover,.chip.active:hover{background:#285b42;color:white}
+#shop{padding:44px 0 70px;scroll-margin-top:8px}
+h2,.offcanvas-title{font-size:clamp(34px,3vw,48px)}
+.chip,.form-select{border:1px solid #cdd4ca;border-radius:40px;padding:9px 18px;font-size:15px;white-space:nowrap}
+.form-select{width:auto;padding-right:40px;background-color:transparent;cursor:pointer}
+.chip:hover{background:#eef1e8}
+.photo{width:100%;border-radius:16px;overflow:hidden;display:block}
+.photo img{aspect-ratio:1;width:100%;transition:transform .35s}
+.photo:hover img{transform:scale(1.045)}
+.like,.plus{background:#fffefa;border-radius:50%;height:39px;width:39px;display:grid;place-items:center;flex-shrink:0}
+.like{position:absolute;top:14px;right:14px}
+.like svg{width:20px}
+.saved svg{fill:currentColor}
+.plus{border:1px solid #bfcabc;font-size:24px}
+.plus:hover{background:var(--pine);color:white}
+.name{font-weight:600;font-size:18px;line-height:1.25;text-align:left}
+dialog{border:none;border-radius:20px;color:inherit;padding:28px;width:min(450px,94%);max-height:92dvh}
+dialog::backdrop{background:#10261988}
+dialog img{max-height:40vh;border-radius:12px}
+#search{max-width:480px}
+@media(max-width:900px){
+.hero{background-position:45% center}
+.hero p{max-width:250px}
+nav{margin-left:4%;gap:16px}
+.actions{gap:14px}
+}
+@media(max-width:767px){
+.wrap{width:93%}header{height:70px}.logo{font-size:30px}.logo svg{width:28px}
+.hero{background-position:43% center;background-image:linear-gradient(90deg,#d4d8bbef,#d4d8bbac 42%,transparent 80%),url(hero.webp);min-height:300px;padding:24px 5%}
+h1{font-size:clamp(40px,8vw,54px)}.hero p{max-width:165px;font-size:15px;margin-bottom:18px}
+.primary{padding:11px 20px;font-size:15px}
+#shop{padding-top:30px}.chip,.form-select{font-size:14px;padding:7px 12px}.form-select{padding-right:30px}
+.like{width:32px;height:32px;top:7px;right:7px}.like svg{width:17px}
+.name{font-size:16px}.plus{width:32px;height:32px}
+}
+</style></head>
+<body>
+<svg style="display:none" aria-hidden="true">
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21 3.5 12.5C-3 5.5 6-1 12 6.5 18-1 27 5.5 20.5 12.5Z"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1 14H3L4 7Zm4 2V6a4 4 0 0 1 8 0v3"/></symbol>
+</svg>
+<header class="wrap d-flex align-items-center">
+<a href="./" class="logo"><svg viewBox="0 0 36 40"><path d="M18 38Q0 36 1 15Q19 17 18 38M20 38Q18 19 35 15Q36 34 20 38M18 21Q7 11 18 1Q29 11 18 21"/></svg>Frond</a>
+<nav class="d-none d-md-flex"><a href="#shop" onclick="resetShop()">Shop plants</a><button onclick="info(0)">Plant care</button><button onclick="info(1)">About us</button></nav>
+<div class="actions ms-auto d-flex align-items-center">
+<button aria-label="Search plants" onclick="openSearch()"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7.5"/><path d="m16 16 6 6"/></svg></button>
+<button aria-label="Saved plants" onclick="showSaved()"><svg><use href="#heart"/></svg></button>
+<button class="d-flex gap-2 align-items-center" aria-label="Shopping bag" onclick="drawer.show()"><svg><use href="#bag"/></svg><span class="d-none d-lg-inline">Bag</span><span id="count">0</span></button>
+</div></header>
+<main class="wrap">
+<section class="hero"><h1>Bring nature<br>indoors.</h1><p>Handpicked houseplants for every space.</p><a class="primary" href="#shop" onclick="resetShop()">Shop all plants</a></section>
+<section id="shop">
+<div class="d-flex align-items-center justify-content-between mb-3"><h2 class="mb-0" id="heading">Shop plants</h2>
+<select id="sort" class="form-select" aria-label="Sort plants" onchange="render()"><option>Featured</option><option>Price: low to high</option><option>Price: high to low</option><option>Name: A–Z</option></select></div>
+<div class="d-flex flex-wrap gap-2 mb-4" id="filters"></div>
+<input class="form-control mb-4 rounded-pill" type="search" placeholder="Search plants…" aria-label="Search by plant name" id="search" oninput="render()" hidden>
+<div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-lg-4" id="grid"></div>
+</section></main>
+<footer class="wrap border-top py-4 d-flex gap-4"><span class="me-auto">© Frond</span><button onclick="info(0)">Plant care</button><button onclick="info(1)">About us</button></footer>
+<dialog id="popup"></dialog>
+<aside class="offcanvas offcanvas-end" tabindex="-1" id="cart" aria-label="Shopping bag"><div class="offcanvas-header"><h2 class="offcanvas-title">Your bag</h2><button class="btn-close" aria-label="Close" data-bs-dismiss="offcanvas"></button></div><div class="offcanvas-body" id="items"></div></aside>
+<script src="bootstrap.js"></script><script src="shop.js"></script></body></html>
