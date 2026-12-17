@@ -28,7 +28,6 @@
 }
 
 #block{
-    height: 40px;
     background-color: red;
     position: relative;
     top: 290px;
@@ -36,14 +35,35 @@
 
 #block.small{
     width: 40px;
+    height: 40px;
     left: 660px;
     animation: blockMove 1s linear infinite
 }
 
 #block.big{
     width: 80px;
+    height: 40px;
     left: 660px;
     animation: blockMove 1s linear infinite
+}
+
+#block.tall{
+    width: 40px;
+    height: 80px;
+    left: 660px;
+    top: 250px;
+    animation: blockMove 1s linear infinite
+}
+
+#score {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 24px;
+    font-family: monospace;
+    font-weight: bold;
+    color: black;
+    z-index: 10;
 }
 
 @keyframes jump{
